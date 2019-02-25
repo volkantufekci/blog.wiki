@@ -9,3 +9,12 @@
 * Delete and tune alerts: Prevent alert fatigue
 * Use maintenance periods
 * Attempt self-healing first: Let your monitoring system execute a script instead of notifying someone
+
+## Incident Management
+
+* Incident Commander: Makes decisions. No communication, no investigation, no remediation. Just oversee-supervise the investigation. On call person adopts this role at first, then it may be delegated to someone. 
+* Scribe: Write down who's saying what and when, decisions being made. What follow-up items are defined
+* Communication Liaison: Communicates status updates to stakeholders
+* Subject Matter Experts
+
+[https://response.pagerduty.com/](https://response.pagerduty.com/)
