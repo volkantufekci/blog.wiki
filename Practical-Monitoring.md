@@ -66,3 +66,19 @@ KPI: Key Performance Indicator
 * Votes cast>>>>>>>>>>>>>>>>>>>>Vote failures, vote latency
 * Private messages sent>>>>>>>>>Msg failures, latency
 * Ads purchased>>>>>>>>>>>>>>>>>Purchase failure, latency
+
+Basarili olanlar yerine, basarisiz olanlarin oranini tutmak daha akillica. Latency'yi tutmak da gelecekte olusacak sorunlarin habercisi
+
+Monitoring, uygulamaya sonradan eklenecek bir sey degil, bunun icin bir tasarima sahip olmak gerek. Ihtiyac duyulan metrigi uygulama disariya acamiyorsa, koda girip yapmak gerek.
+
+## Kimden Business KPI toplanabilir?
+
+Product Manager, Managers of SW Eng. Teams, Senior SW Eng., 
+
+Ne sorabiliriz?
+
+* Sirkette yeni oldugumu varsayarak, uygulamanin calisir halde oldugunu nasil anlayabilirim? Neyi kontrol edersin, nasil davranmalidir?
+* Uygulaman icin hangi KPI'lari takip ediyorsun? Neden o KPI'lar? Bize ne anlatirlar?
+
+# Frontend Monitoring
+
