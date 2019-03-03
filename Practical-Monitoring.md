@@ -109,18 +109,12 @@ Etsy'nin gelistirdigi StatsD'yi onermis. StatsD graphite backend kullanmak uzere
 StatsD client kullanarak bir python uygulamasinda log yazar gibi, metrik gonderilebilecegini orneklemis:
 `statsd_client.incr('app.login.attempts')`
 
-`login_timer=statsd_client.timer('app.login.time')
-
-login_timer.start()
-
+`login_timer=statsd_client.timer('app.login.time')`
+`login_timer.start()`
 .
-
 .
-
 .
-
-login_timer.stop()
-
-login_timer.send()`
+`login_timer.stop()`
+`login_timer.send()`
 
 ile de timer kullanimini anlatmis
