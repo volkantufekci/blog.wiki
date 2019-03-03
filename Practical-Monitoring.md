@@ -82,3 +82,20 @@ Ne sorabiliriz?
 
 # Frontend Monitoring
 
+Amac, ayakta kalmayi degil hizli yuklenmeyi gozlemlemek. 
+
+Amazon'a gore her 100ms'lik sayfa yuklenme hizlanmasi geliri %1 arttiriyor.
+
+Aberdeen'e gore 5.1sn'ye ulasan yuklenme zamanlari olan siteler sikinti yasiyor kullanici acisindan. Sweet spot: 2sn
+
+4sn'nin altinda kalirsan harika. Amazon 2017 prime day'de 2.4 sn yapmis tum gun ortalamasi olarak. 
+
+## Onemli Mertikler
+
+* navigationStart: When the page request is made by the browser
+* domLoading: When the DOM has been compiled and begins loading
+* domInteractive: When the page is deemed to be usable, but not necessarily finished loading
+* domContentLoaded: When all scripts have been executed 
+* domComplete: When the page has finished loading everything (HTML, CSS and JS)
+
+[WebPageTest Private Instance'lar](https://github.com/WPO-Foundation/webpagetest-docs/blob/master/user/Private%20Instances/README.md) ile her MR'in etkisini olcebilecegimizden bahsetmis. 
