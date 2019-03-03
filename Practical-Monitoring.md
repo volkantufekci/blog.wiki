@@ -18,3 +18,29 @@
 * Subject Matter Experts
 
 [https://response.pagerduty.com/](https://response.pagerduty.com/)
+
+### Wrap Up
+
+* Don't use email as alerts. Emails are just for informing people
+* Use maintenance periods
+* Write runbooks in order to define how to behave in case of an incident
+* Attempt automated healing before waking up someone
+
+## Statistics
+
+* Don't use nagios directly for threshold checking against host resource values, but against a metric stored in a TSDB
+* collectd ile metrikleri toplayip tsdb'ye yazilabilir.
+
+### Median
+
+Tam ortadaki deger.
+30K kazanan 10 calisanin ortalamasi 30K, mediani da 30K olur fakat 1 tanesi 500K kazanmaya baslarsa ortalama 77K olur, median ise ayni kalir.
+
+### Percentile
+
+Guzel fakat bir miktar veriyi eleyerek hesaplandigini unutmamak gerek. Ornegin 95th percentile dedigimizde %5'lik tepe degerleri atmis oluyoruz. Benzer sebepten percentile'larin ortalamasi olamaz; 1 haftalik 95th percentilelari alip 7ye bolmek gibi. Onun yerine tum haftanin degerlerini alip, %5 tepe degerleri eleyip 95th percentile hesaplamak gerek.
+
+### Std Deviation
+
+Sadece normal distribution'larda gecerli
+
