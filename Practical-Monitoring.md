@@ -118,3 +118,71 @@ StatsD client kullanarak bir python uygulamasinda log yazar gibi, metrik gonderi
 `login_timer.send()`
 
 ile de timer kullanimini anlatmis
+
+## Loglama
+
+Cok fazla log basmak network ya da diski doygunluga ulastirabilir. Uygulama, log basmaktan kendi isini duzgun yapamaz hale gelebilir. 
+
+Dogrudan networke basmak yerine diskte biriktirip bunun icin ozellesmis bir yazilimin belirli araliklarla loglari baska bir yere gondermesini oneriyor. Log gonderme isi uygulama icin async hale geldiginden kaynak tasarrufu saglanmis oluyor. 
+
+**Serverless** icin statsd'yi onermis. Ya da platformlarin kendi cozumlerini
+
+# Server Monitoring
+
+## Disk
+
+/proc/diskstats tan gelir. 
+
+`iostat -x`
+
+* Burada **iowait** onemli. CPU'nun diski beklerken ne kadar idle kaldigini gosterir.
+* await: Isteklerin disk tarafindan kac ms'de gerceklestirdiginin ort'si.
+* %util: level of usage saturation ofthe disk. %100'un altinda tutmak istersin.
+* sadece `iostat` gecersen tps degerini de verir
+
+## Load (evernote'a daha duzgununu yazmistim)
+
+is a measurement of how many processes are waiting to be served by the CPU
+
+http://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html
+Linux'teki load'un arka planini anlatiyor
+Diger sistemlerde load sadece calisan ve cpu bekleyen processler ile ilgili bilgi verirken, linux'te disk bekleyen process'lerin de hesaba katildigindan bahsediyor
+"These system load averages count the number of threads working and waiting to work"
+Load degeri cpu isteyen processlerin sayisi anlamina geliyor ve bunun cpu sayisina bolunmesi ile cikan sayi 1 ise tam doygunluga ulasmis demek sistem. Fakat bazi sistemler bu oran 2 iken bile zorlaniyor oldugu halde bazilari daha yuksek rakamlarda bile iyi calisabiliyor. Bu yuzden tek basina yeterli bir metrik degil
+Sunlari da kullanmayi onermis:
+* per-CPU utilization: eg, using mpstat -P ALL 1
+* per-process CPU utilization: eg, top, pidstat 1, etc.
+* per-thread run queue (scheduler) latency: eg, in /proc/PID/schedstats, delaystats, perf sched
+* CPU run queue latency: eg, in /proc/schedstat, perf sched, my runqlat bcc tool.
+* CPU run queue length: eg, using vmstat 1 and the 'r' column, or my runqlen bcc tool.
+
+The first two are utilization metrics, the last three are saturation metrics. Utilization metrics are useful for workload characterization, and saturation metrics useful for identifying a performance problem. The best CPU saturation metrics are measures of run queue (or scheduler) latency: the time a task/thread was in a runnable state, but had to wait its turn. These allow you to calculate the magnitude of a performance problem, eg, the percent of time a thread spent in scheduler latency. Measuring the run queue length instead can suggest that there is a problem, but it's more difficult to estimate the magnitude.
+
+The schedstats facility was made a kernel tunable in Linux 4.6 (sysctl kernel.sched_schedstats) and changed to be off by default. Delay accounting exposes the same scheduler latency metric, which is in cpustat and I just suggested adding it to htop too, as that would make it easier for people to use. Easier than, say, scraping the wait-time (scheduler latency) metric from the (undocumented) /proc/sched_debug output:
+ekran goruntusu
+
+Apart from CPU metrics, you can also look for utilization and saturation metrics for disk devices. I focus on such metrics in the USE method, and have a Linux checklist of these.
+
+Su sekilde bitirmis:
+In 1993, a Linux engineer found a nonintuitive case with load averages, and with a three-line patch changed them forever from "CPU load averages" to what one might call "system load averages." His change included tasks in the uninterruptible state, so that load averages reflected demand for disk resources and not just CPUs. These system load averages count the number of threads working and waiting to work, and are summarized as a triplet of exponentially-damped moving sum averages that use 1, 5, and 15 minutes as constants in an equation. This triplet of numbers lets you see if load is increasing or decreasing, and their greatest value may be for relative comparisons with themselves.
+The use of the uninterruptible state has since grown in the Linux kernel, and nowadays includes uninterruptible lock primitives. If the load average is a measure of demand in terms of running and waiting threads (and not strictly threads wanting hardware resources), then they are still working the way we want them to.
+
+** Yazar demis ki; "relying on the load metric for anythong is a waste of time" **
+
+### KeepAlive - Persistent Connections
+
+* Apache'de keepalive icin default 15 secs, Nginx'te 75 secs timeout var
+* Tarayicilarda da persistent connectino ayarlari var kendi timeout degerleri ile
+
+## Monitoring Scheduled Jobs
+
+* `run-backup.sh 2>&1 backup.log || echo "job failed" > backup.log` devaminda splunk ile bu logu takip+alert
+* Dead man's switch kullanilabilir. Ornek: https://github.com/andmos/Scripts/blob/master/dmswitch.sh
+
+## Logging
+
+Syslog ile UDP yerine TCP kullanmayi oneriyor. UDP'de gonderildi mi kontrolu olmadigi icin son nefesini verirken bile log gonderebilir fakat bizim amacimiz son nefesini verme noktasina gelmeden sorunu tespit etmek. TCP'nin avantajlari ise:
+
+* Log mesaji kaybetmezsin
+* syslog encryption is a no-brainer
+
