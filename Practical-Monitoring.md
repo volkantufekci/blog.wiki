@@ -98,4 +98,13 @@ Aberdeen'e gore 5.1sn'ye ulasan yuklenme zamanlari olan siteler sikinti yasiyor 
 * domContentLoaded: When all scripts have been executed 
 * domComplete: When the page has finished loading everything (HTML, CSS and JS)
 
+[WebPageTest](https://www.webpagetest.org)'i onermis.
+
 [WebPageTest Private Instance'lar](https://github.com/WPO-Foundation/webpagetest-docs/blob/master/user/Private%20Instances/README.md) ile her MR'in etkisini olcebilecegimizden bahsetmis. 
+
+# Application Monitoring
+
+Etsy'nin gelistirdigi StatsD'yi onermis. StatsD graphite backend kullanmak uzere tasarlanmis, metric isimleri noktali (my.cool.metric)
+
+StatsD client kullanarak bir python uygulamasinda log yazar gibi, metrik gonderilebilecegini orneklemis:
+`statsd_client.incr('app.login.attempsts')`
