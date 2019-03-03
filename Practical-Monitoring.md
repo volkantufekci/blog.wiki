@@ -104,7 +104,7 @@ Aberdeen'e gore 5.1sn'ye ulasan yuklenme zamanlari olan siteler sikinti yasiyor 
 
 # Application Monitoring
 
-Etsy'nin gelistirdigi StatsD'yi onermis. StatsD graphite backend kullanmak uzere tasarlanmis, metric isimleri noktali (my.cool.metric)
+Etsy'nin gelistirdigi StatsD'yi onermis https://codeascraft.com/2011/02/15/measure-anything-measure-everything/ . StatsD graphite backend kullanmak uzere tasarlanmis, metric isimleri noktali (my.cool.metric)
 
 StatsD client kullanarak bir python uygulamasinda log yazar gibi, metrik gonderilebilecegini orneklemis:
 `statsd_client.incr('app.login.attempts')`
