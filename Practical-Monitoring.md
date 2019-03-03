@@ -186,3 +186,60 @@ Syslog ile UDP yerine TCP kullanmayi oneriyor. UDP'de gonderildi mi kontrolu olm
 * Log mesaji kaybetmezsin
 * syslog encryption is a no-brainer
 
+# Security Monitoring
+
+* **auditd** kullanilabilir
+* sudo kullanimlari, dosyaya kimin ne zaman eristigi, auth denemeleri gibi seyleri loglar
+* /var/log/audit/audit.log
+
+# Example Runbook
+
+## Demo App
+
+Demo app'in ne oldugundan bahsedilir. Ornegin "Demo App bir rails blog uygulamasidir. Ana bilesenleri kullanici ve gonderilerin tutuldugu db tabanli kullanici ve gonderi sistemleridir"
+
+## Metadata
+
+Codebase sirket ici git'te tutulur ve ismi demo-app'dir.
+
+Servis sahibi John Doe'dir
+
+## Escalation Procedure
+
+Service Owner herhangi bir acil durumda ilk temasa gecilecek kisi olmak istemistir.
+
+## External Dependencies
+
+Dis bagimlilik yoktur
+
+## Internal Dependencies
+
+Postgresql db running on an RDS instance located at rds-xyz.com
+
+## Tech Stack
+
+* Rails 4.x
+* Postgresql (aws rds)
+
+## Metrics and Logs
+
+Uygulama, su metrikleri yayinlar:
+
+* User login(count)
+* User logout(count)
+* Post create and delete (count)
+* Comment create and delete (count)
+* Post create and delete time (timer)
+* User signup time (timer)
+* User login time (timer)
+* User logout time (timer)
+
+Uygulama su loglari basar:
+
+* User sign with user id, status (success/fail), and IP addr
+* Post create with user id, status (success/fail), and IP addr
+* Comment create with user id, status (success/fail), and IP addr
+
+## Alerts
+
+* User signin failure rate
