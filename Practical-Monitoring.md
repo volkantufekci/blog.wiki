@@ -44,3 +44,25 @@ Guzel fakat bir miktar veriyi eleyerek hesaplandigini unutmamak gerek. Ornegin 9
 
 Sadece normal distribution'larda gecerli
 
+# Monitoring The Business
+
+KPI: Key Performance Indicator
+
+## Yelp
+
+* Searches performed
+* Reviews placed
+* User signups
+* Active Users
+* Ads purchased
+* Reviews responses placed
+
+## Reddit
+
+* Users currently on the site   Users currently on the site
+* User logins                   Login failures, latency
+* Comments posted               Comment submission failures, submission latency
+* Threads submitted
+* Votes cast
+* Private messages sent
+* Ads purchased
