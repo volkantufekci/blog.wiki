@@ -242,4 +242,7 @@ Uygulama su loglari basar:
 
 ## Alerts
 
-* User signin failure rate
+* **User signin failure rate**: 5dk periyotlarda %5 uzerine cikarsa alarm. Potansiyel sebepler, hatali bir deploy ya da brute force attak olabilir
+* **User login time too high**: Login 1sn'den fazla suruyorsa alarm. Postgre'de bir sorun olabilir ya da hatali surum.
+* **Post create time too high**
+* **Comment create time too high** 
