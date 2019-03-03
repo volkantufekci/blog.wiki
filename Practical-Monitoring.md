@@ -110,11 +110,17 @@ StatsD client kullanarak bir python uygulamasinda log yazar gibi, metrik gonderi
 `statsd_client.incr('app.login.attempts')`
 
 `login_timer=statsd_client.timer('app.login.time')
+
 login_timer.start()
+
 .
+
 .
+
 .
+
 login_timer.stop()
+
 login_timer.send()`
 
 ile de timer kullanimini anlatmis
