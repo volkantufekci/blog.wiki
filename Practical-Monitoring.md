@@ -59,10 +59,10 @@ KPI: Key Performance Indicator
 
 ## Reddit
 
-* Users currently on the site   Users currently on the site
-* User logins                   Login failures, latency
-* Comments posted               Comment submission failures, submission latency
-* Threads submitted
-* Votes cast
-* Private messages sent
-* Ads purchased
+* Users currently on the site>>>Users currently on the site
+* User logins>>>>>>>>>>>>>>>>>>>Login failures, latency
+* Comments posted>>>>>>>>>>>>>>>Comment submission failures, submission latency
+* Threads submitted>>>>>>>>>>>>>Thread submission failures, submission latency
+* Votes cast>>>>>>>>>>>>>>>>>>>>Vote failures, vote latency
+* Private messages sent>>>>>>>>>Msg failures, latency
+* Ads purchased>>>>>>>>>>>>>>>>>Purchase failure, latency
